@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Thêm đơn thuốc</title>
+</head>
+<body>
+<h1>Thêm đơn thuốc mới</h1>
+
+<form th:action="@{/prescriptions}" th:object="${prescription}" method="post">
+    <label>Tên bệnh nhân:</label>
+    <input type="text" th:field="*{patientName}"/><br/>
+
+    <h3>Chi tiết thuốc</h3>
+    <table>
+        <tr th:each="d, iterStat : *{details}">
+            <td><input type="text" th:field="*{details[__${iterStat.index}__].medicineName}" placeholder="Tên thuốc"/></td>
+            <td><input type="number" th:field="*{details[__${iterStat.index}__].quantity}" placeholder="Số lượng"/></td>
+        </tr>
+    </table>
+
+    <div th:if="${#fields.hasErrors('details')}">
+        <p style="color:red" th:errors="*{details}"></p>
+    </div>
+
+    <button type="submit">Lưu</button>
+</form>
+</body>
+</html>
